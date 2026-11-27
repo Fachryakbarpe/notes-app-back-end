@@ -6,8 +6,9 @@ import {
   editNoteById,
   deleteNoteById
 } from '../controller/note-controller.js';
-import validate from '../../../middlewares/validate.js';
+import authenticateToken from '../../../middlewares/auth.js';
 import { validateQuery } from '../../../middlewares/validate.js';
+import validate from '../../../middlewares/validate.js';
 import {
   NotePayloadSchema,
   noteQuerySchema
@@ -15,10 +16,10 @@ import {
 
 const router = express.Router();
 
-router.post('/notes', validate(NotePayloadSchema), createNote);
-router.get('/notes', validateQuery(noteQuerySchema), getAllNotes);
-router.get('/notes/:id', getNoteById);
-router.put('/notes/:id', validate(NotePayloadSchema), editNoteById);
-router.delete('/notes/:id', deleteNoteById);
+router.post('/notes', authenticateToken, validate(NotePayloadSchema), createNote);
+router.get('/notes', authenticateToken, validateQuery(noteQuerySchema), getAllNotes);
+router.get('/notes/:id', authenticateToken, getNoteById);
+router.put('/notes/:id', authenticateToken, validate(NotePayloadSchema), editNoteById);
+router.delete('/notes/:id', authenticateToken, deleteNoteById);
 
 export default router;

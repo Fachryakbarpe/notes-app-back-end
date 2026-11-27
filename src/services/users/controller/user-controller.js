@@ -1,7 +1,7 @@
 import UserRepositories from '../repositories/user-repositories.js';
 import response from '../../../utils/response.js';
-import { InvariantError } from '../../../exceptions';
-import { NotFoundError } from '../../../exceptions';
+import { InvariantError } from '../../../exceptions/index.js';
+import { NotFoundError } from '../../../exceptions/index.js';
 
 export const createUser = async (req, response, next) => {
   const { username, password, fullname } = req.validated;
