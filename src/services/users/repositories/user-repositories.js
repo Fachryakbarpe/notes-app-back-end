@@ -34,7 +34,7 @@ class UserRepositories{
 
   async getUserById(id) {
     const query = {
-      text: 'SELECT * FROM users WHERE id = $1',
+      text: 'SELECT id, username, fullname FROM users WHERE id = $1',
       values: [id],
     };
 
