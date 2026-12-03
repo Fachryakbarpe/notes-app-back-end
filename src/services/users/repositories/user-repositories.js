@@ -4,7 +4,7 @@ import bcrypt from 'bcrypt';
 
 class UserRepositories{
   constructor(){
-    this.pool = new Pool();
+    this._pool = new Pool();
   }
 
   async createUser({ username, password, fullname }){
@@ -49,7 +49,7 @@ class UserRepositories{
     };
 
     const user = await this._pool.query(query);
-    if (!user){
+    if (!user.rows.length){
       return null;
     }
 
@@ -60,6 +60,16 @@ class UserRepositories{
       return null;
     }
     return id;
+  }
+
+  async getUsersByUsername(username) {
+    const query = {
+      text: 'SELECT id, username, fullname FROM users WHERE username LIKE $1',
+      values: [`%${username}%`],
+    };
+
+    const result = await this._pool.query(query);
+    return result.rows;
   }
 }
 

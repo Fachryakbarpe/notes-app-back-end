@@ -1,9 +1,8 @@
 import UserRepositories from '../repositories/user-repositories.js';
 import response from '../../../utils/response.js';
-import { InvariantError } from '../../../exceptions/index.js';
-import { NotFoundError } from '../../../exceptions/index.js';
+import { InvariantError, NotFoundError } from '../../../exceptions/index.js';
 
-export const createUser = async (req, response, next) => {
+export const createUser = async (req, res, next) => {
   const { username, password, fullname } = req.validated;
 
   const isUsernameExist = await UserRepositories.verifyNewUsername(username);
@@ -22,7 +21,7 @@ export const createUser = async (req, response, next) => {
     return next(new InvariantError('User gagal ditambahkan'));
   }
 
-  return response(response, 201, 'User berhasil ditambahkan', user);
+  return response(res, 201, 'User berhasil ditambahkan', user);
 };
 
 
@@ -35,4 +34,15 @@ export const getUserById = async (req, res, next) => {
   }
 
   return response(res, 200, 'User berhasil ditampilkan', user);
+};
+
+export const getUsersByUsername = async (req, res, next) => {
+  const username = req.query.username;
+  const user = await UserRepositories.getUsersByUsername(username);
+
+  if (!user) {
+    return next(new NotFoundError('User tidak ditemukan'));
+  }
+
+  return response(res, 200, 'User berhasil ditampilkan', { users: user });
 };

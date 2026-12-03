@@ -36,7 +36,7 @@ export const getNoteById = async (req, res, next) => {
   const { id } = req.params;
   const { id: owner } = req.user;
 
-  const isOwner = await noteRepositories.verifyNoteOwner(id, owner);
+  const isOwner = await noteRepositories.verifyNoteAccess(id, owner);
 
   if (!isOwner){
     return next(new AuthorizationError('Anda tidak berhak mengakses resource ini'));
@@ -57,7 +57,7 @@ export const editNoteById = async (req, res, next) => {
 
   const { id: owner } = req.user;
 
-  const isOwner = await noteRepositories.verifyNoteOwner(id, owner);
+  const isOwner = await noteRepositories.verifyNoteAccess(id, owner);
 
   if (!isOwner) {
     return next(new AuthorizationError('Anda tidak berhak mengakses resource ini'));
