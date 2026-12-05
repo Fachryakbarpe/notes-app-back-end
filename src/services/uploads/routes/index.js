@@ -5,6 +5,6 @@ import { upload } from '../storage/storage-config.js';
 
 const router = Router();
 
-router.post('/upload/images', authenticateToken, upload.single('image'), uploadImages);
+router.post('/upload/images', upload.single('image'), uploadImages);
 
 export default router;

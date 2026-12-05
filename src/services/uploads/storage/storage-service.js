@@ -16,8 +16,8 @@ class StorageService {
     const parameter = new PutObjectCommand({
       Bucket: process.env.AWS_BUCKET_NAME,
       Key: meta.filename,
-      Body: file._data,
-      ContentType: meta.headers['content-type'],
+      Body: file.buffer,
+      ContentType: meta.contentType,
     });
 
     await this._S3.send(parameter);
